@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Elevate UI - Modern SaaS Website Template
 
-## Getting Started
+Elevate UI is a fully dynamic, component-based, highly scalable Next.js (App Router) website builder template designed for agencies wanting to quickly deploy white-labeled projects for their clients. It features a complete Admin Dashboard, dark mode, robust theming, animations, and MongoDB-driven content out of the box.
 
-First, run the development server:
+## Core Stack
+- **Framework**: Next.js 14+ (App Router)
+- **Styling**: Tailwind CSS & plain CSS Variables
+- **UI Components**: ShadCN UI + Radix UI Primitives
+- **Animations**: Framer Motion
+- **Database**: MongoDB (via Mongoose)
+- **Authentication**: NextAuth.js
+- **Icons**: Lucide React
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Project Architecture
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The application is structured to decouple reusable UI from business logic:
+- `src/app/(public)` (Catch-all): The dynamic marketing site that pulls content from DB.
+- `src/app/(dashboard)`: The protected `/admin` routing group, powering the CMS.
+- `src/app/api`: Clean REST routes connecting the Admin UI to MongoDB.
+- `src/components`: Granular Shadcn components and layout blocks (`sections/`, `global/`).
+- `src/config/site.js`: The singleton configuration entry to jump-start static branding.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Deployment Guide (Vercel)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This template is native to Vercel and is deployed in a few clicks:
 
-## Learn More
+1. **MongoDB Cluster**: Spin up a free MongoDB Atlas cluster and acquire the Connection URI.
+2. **Environment Setup**: Add the following to your `.env.local` or Vercel Environment variables:
+   - `MONGODB_URI=mongodb+srv://<user>:<password>@cluster.xyz.mongodb.net/dbname`
+   - `NEXTAUTH_SECRET=your_super_secret_generated_key`
+   - `NEXTAUTH_URL=https://your-production-domain.com`
+3. **Deploy via Vercel**: Push this repository to GitHub and connect it to a new Vercel project. Zero custom build commands are needed.
 
-To learn more about Next.js, take a look at the following resources:
+## Customization & Mult-Client Theming
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Because this template is built for zero-hassle duplication and configuration:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Global Static Config (`src/config/site.js`)
+Here you can rapidly bootstrap static assets, default SEO images, fallback links, and initial names before the DB takes absolute control. 
 
-## Deploy on Vercel
+### Admin Control Center
+Once deployed, log into `/login` with the default seeded credentials (`admin@example.com` / `password123`). 
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Inside the **Template Admin (CMS)**, you control:
+- **Global Settings**: Instantly override Primary Colors (which updates CSS variables natively), Client Names, and Contact footers without pushing any code.
+- **Pages Manager**: Edit the real-time copy and CTAs of your dynamic Homepage Hero exactly as they appear live.
+- **Services System**: Expand service arrays effortlessly. Just input the title, Lucide icon name, and array of features.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This approach ensures you can rapidly bind new themes and data structures for individual clients by simply switching out the `.env` database URI.
